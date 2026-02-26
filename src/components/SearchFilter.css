@@ -1,0 +1,100 @@
+/* =====================
+   SearchFilter Styles
+   ===================== */
+
+.search-filter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Search Input */
+.search-filter__search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-filter__icon {
+  position: absolute;
+  left: var(--spacing-md);
+  color: var(--color-text-muted);
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.search-filter__input {
+  width: 100%;
+  background: var(--color-bg-glass);
+  border: 1px solid var(--color-border-glass);
+  border-radius: var(--radius-full);
+  padding: 12px var(--spacing-lg) 12px 48px;
+  font-size: 0.92rem;
+  color: var(--color-text-primary);
+  outline: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.search-filter__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.search-filter__input:focus {
+  border-color: rgba(255, 215, 0, 0.40);
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.08);
+}
+
+.search-filter__clear {
+  position: absolute;
+  right: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  transition: color var(--transition-fast);
+  padding: 4px;
+  border-radius: 50%;
+}
+
+.search-filter__clear:hover {
+  color: var(--color-text-primary);
+}
+
+/* Industry Pills */
+.search-filter__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.search-filter__pill {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  transition: all var(--transition-fast);
+  letter-spacing: 0.2px;
+}
+
+.search-filter__pill:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-text-muted);
+}
+
+.search-filter__pill--active {
+  color: var(--color-text-inverse);
+  background: var(--color-accent-yellow);
+  border-color: var(--color-accent-yellow);
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.25);
+}
+
+.search-filter__pill--active:hover {
+  background: #ffe44d;
+  border-color: #ffe44d;
+  color: var(--color-text-inverse);
+}
