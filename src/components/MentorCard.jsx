@@ -22,10 +22,10 @@ function StarRating({ rating }) {
 function Avatar({ mentor }) {
   return (
     <div
-      className="mentor-card__avatar"
-      style={{ background: `linear-gradient(135deg, ${mentor.avatarColor}, ${mentor.avatarColor}99)` }}
+      className="mentor-card__banner"
+      style={{ background: `linear-gradient(135deg, ${mentor.avatarColor}cc, ${mentor.avatarColor}44)` }}
     >
-      <span>{mentor.initials}</span>
+      <span className="mentor-card__banner-initials">{mentor.initials}</span>
     </div>
   );
 }
@@ -35,21 +35,24 @@ export default function MentorCard({ mentor, onBook }) {
 
   return (
     <article className="mentor-card">
-      {/* Header */}
-      <div className="mentor-card__header">
-        <Avatar mentor={mentor} />
-        <div className="mentor-card__identity">
-          <h3 className="mentor-card__name">{mentor.name}</h3>
-          <p className="mentor-card__role">{mentor.role} · <span className="mentor-card__company">{mentor.company}</span></p>
-          <div className="mentor-card__meta">
-            <StarRating rating={mentor.rating} />
-            <span className="mentor-card__rating-text">{mentor.rating} ({mentor.reviewCount})</span>
+      {/* Full-width banner */}
+      <Avatar mentor={mentor} />
+
+      <div className="mentor-card__body">
+        {/* Header: identity + badge */}
+        <div className="mentor-card__header">
+          <div className="mentor-card__identity">
+            <h3 className="mentor-card__name">{mentor.name}</h3>
+            <p className="mentor-card__role">{mentor.role} · <span className="mentor-card__company">{mentor.company}</span></p>
+            <div className="mentor-card__meta">
+              <StarRating rating={mentor.rating} />
+              <span className="mentor-card__rating-text">{mentor.rating} ({mentor.reviewCount})</span>
+            </div>
+          </div>
+          <div className="mentor-card__industry-badge">
+            {mentor.industry}
           </div>
         </div>
-        <div className="mentor-card__industry-badge">
-          {mentor.industry}
-        </div>
-      </div>
 
       {/* Tags */}
       <div className="mentor-card__tags">
@@ -118,6 +121,7 @@ export default function MentorCard({ mentor, onBook }) {
             Book a Session
           </button>
         </div>
+      </div>
       </div>
     </article>
   );
